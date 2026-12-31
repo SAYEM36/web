@@ -4,12 +4,1066 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alexa</title>
-    <link rel="shortcut icon" href="images/Alexa1.jpeg" type="image/x-icon">
+    <title>Alexa Bliss — The Goddess of WWE | Fan Page</title>
+    <meta name="description" content="A fan-made profile of WWE Superstar Alexa Bliss: biography, career timeline, championships, persona and life outside the ring.">
+    <meta name="theme-color" content="#0a0510">
+    <link rel="icon" href="images/Alexa1.jpeg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0510;
+            --surface: rgba(255, 255, 255, 0.045);
+            --surface-2: rgba(255, 255, 255, 0.07);
+            --line: rgba(255, 255, 255, 0.10);
+            --text: #f6eefc;
+            --muted: #c3b1d6;
+            --pink: #ff2d95;
+            --pink-soft: #ff7ac0;
+            --purple: #a855f7;
+            --gold: #f5c451;
+            --radius: 18px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.65;
+            background:
+                radial-gradient(1100px 620px at 88% -8%, rgba(255, 45, 149, 0.20), transparent 60%),
+                radial-gradient(900px 560px at -12% 18%, rgba(139, 92, 246, 0.20), transparent 55%),
+                var(--bg);
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        body > * { position: relative; z-index: 1; }
+
+        ::selection { background: rgba(255, 45, 149, 0.45); color: #fff; }
+
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--pink-soft);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .wrap {
+            width: min(1120px, 92%);
+            margin-inline: auto;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 16px;
+            top: -48px;
+            z-index: 100;
+            padding: 10px 16px;
+            background: var(--pink);
+            color: #1a0712;
+            font-weight: 700;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+        .skip-link:focus { top: 12px; }
+
+        /* ---------- Navigation ---------- */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(10, 5, 16, 0.72);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0;
+        }
+        .brand {
+            font-family: "Oswald", sans-serif;
+            font-weight: 700;
+            font-size: 1.08rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .brand span { color: var(--pink); }
+        .nav-links {
+            display: flex;
+            gap: 2px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nav-links::-webkit-scrollbar { display: none; }
+        .nav-links a {
+            display: block;
+            padding: 8px 13px;
+            border-radius: 999px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: color 0.2s, background 0.2s;
+        }
+        .nav-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+
+        /* ---------- Hero ---------- */
+        .hero { padding: clamp(42px, 7vw, 84px) 0 26px; }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: clamp(30px, 5vw, 64px);
+            align-items: center;
+        }
+        .eyebrow, .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Oswald", sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            color: var(--pink-soft);
+        }
+        .eyebrow::before, .kicker::before {
+            content: "";
+            width: 28px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--pink), transparent);
+        }
+        h1 {
+            font-family: "Oswald", sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 0.94;
+            letter-spacing: 0.01em;
+            font-size: clamp(3.1rem, 9vw, 6.2rem);
+            margin: 0.12em 0 0.18em;
+        }
+        .text-grad {
+            background: linear-gradient(92deg, #ff9ed0 0%, var(--pink) 38%, #c084fc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .realname {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 1.06rem;
+            font-weight: 500;
+        }
+        .tagline {
+            margin: 0 0 22px;
+            max-width: 54ch;
+            color: #ecdff8;
+            font-size: clamp(1rem, 1.5vw, 1.14rem);
+        }
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+        .chip strong { color: #fff; font-weight: 700; }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 13px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .btn-primary {
+            color: #200714;
+            background: linear-gradient(135deg, #ff9ed0, var(--pink) 55%, #e01f82);
+            box-shadow: 0 16px 38px -12px rgba(255, 45, 149, 0.75);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 22px 48px -12px rgba(255, 45, 149, 0.9); }
+        .btn-ghost {
+            color: var(--text);
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .btn-ghost:hover { transform: translateY(-2px); border-color: var(--pink); }
+
+        .hero-media { position: relative; width: min(380px, 100%); justify-self: center; }
+        .hero-glow {
+            position: absolute;
+            inset: -8%;
+            z-index: -1;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 45, 149, 0.55), rgba(139, 92, 246, 0.25) 55%, transparent 72%);
+            filter: blur(34px);
+        }
+        .poster-frame {
+            padding: 10px;
+            border-radius: 26px;
+            background: linear-gradient(160deg, rgba(255, 122, 192, 0.95), rgba(139, 92, 246, 0.75) 46%, rgba(255, 255, 255, 0.14));
+            box-shadow: 0 34px 90px -24px rgba(255, 45, 149, 0.55);
+        }
+        .poster-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 17px;
+        }
+        .poster-caption {
+            margin: 12px 4px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+        .float-badge {
+            position: absolute;
+            left: -18px;
+            bottom: 34px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            max-width: 245px;
+            padding: 11px 15px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #1d1033, #2c1242);
+            border: 1px solid rgba(245, 196, 81, 0.45);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+        }
+        .float-badge .pulse {
+            flex: 0 0 auto;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 0 0 rgba(245, 196, 81, 0.7);
+            animation: pulse 2.2s infinite;
+        }
+        .float-badge strong {
+            display: block;
+            font-family: "Oswald", sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+            color: var(--gold);
+            line-height: 1.25;
+        }
+        .float-badge span { font-size: 0.72rem; color: var(--muted); }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(245, 196, 81, 0.65); }
+            70% { box-shadow: 0 0 0 11px rgba(245, 196, 81, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 196, 81, 0); }
+        }
+
+        /* ---------- Sections ---------- */
+        .section { padding: clamp(34px, 5vw, 58px) 0; }
+        .section-head { margin-bottom: 24px; }
+        h2 {
+            font-family: "Oswald", sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
+            line-height: 1.04;
+            margin: 0.32em 0 0.35em;
+        }
+        .section-sub { margin: 0; max-width: 72ch; color: var(--muted); }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.022));
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px;
+        }
+
+        /* Facts */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 13px;
+        }
+        .fact {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 17px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .fact:hover { border-color: rgba(255, 45, 149, 0.45); transform: translateY(-2px); }
+        .fact dt {
+            font-size: 0.71rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+            margin-bottom: 3px;
+        }
+        .fact dd { margin: 0; font-weight: 600; color: #fff; font-size: 0.97rem; }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 0.9fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .prose p { margin: 0 0 16px; color: #e6d8f3; }
+        .prose p:last-child { margin-bottom: 0; }
+        .prose strong { color: #fff; }
+        .quote-card { position: sticky; top: 92px; }
+        blockquote {
+            margin: 0;
+            padding: 4px 0 4px 18px;
+            border-left: 3px solid var(--pink);
+            font-size: 1.12rem;
+            font-style: italic;
+            color: #f4e9ff;
+        }
+        blockquote cite {
+            display: block;
+            margin-top: 10px;
+            font-style: normal;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .quote-card .mini {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        /* Timeline */
+        .timeline { position: relative; margin-left: 6px; padding-left: 30px; }
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 7px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, var(--pink), var(--purple), rgba(168, 85, 247, 0));
+        }
+        .tl-item { position: relative; padding: 0 0 27px 18px; }
+        .tl-item:last-child { padding-bottom: 0; }
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: -28px;
+            top: 7px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--pink);
+            box-shadow: 0 0 0 4px rgba(255, 45, 149, 0.14);
+        }
+        .tl-item.current::before {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(245, 196, 81, 0.18);
+        }
+        .tl-year {
+            font-family: "Oswald", sans-serif;
+            font-weight: 600;
+            color: var(--pink-soft);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 0.88rem;
+        }
+        .tl-item.current .tl-year { color: var(--gold); }
+        .tl-title { margin: 2px 0 6px; font-size: 1.13rem; color: #fff; }
+        .tl-text { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+        /* Titles */
+        .titles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 16px;
+        }
+        .title-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .title-card:hover { transform: translateY(-4px); border-color: rgba(255, 45, 149, 0.45); }
+        .title-card.featured {
+            border-color: rgba(245, 196, 81, 0.45);
+            background: linear-gradient(180deg, rgba(245, 196, 81, 0.13), rgba(255, 255, 255, 0.02));
+        }
+        .t-num {
+            font-family: "Oswald", sans-serif;
+            font-weight: 700;
+            font-size: 2.7rem;
+            line-height: 1;
+            background: linear-gradient(135deg, #ffedb8, var(--gold) 55%, #c8901f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .t-name {
+            font-family: "Oswald", sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 1.06rem;
+            color: #fff;
+            margin: 10px 0 6px;
+        }
+        .t-desc { margin: 0; color: var(--muted); font-size: 0.9rem; }
+        .banner {
+            margin-top: 22px;
+            padding: 22px 24px;
+            text-align: center;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 45, 149, 0.35);
+            background: linear-gradient(120deg, rgba(255, 45, 149, 0.17), rgba(139, 92, 246, 0.17));
+            font-family: "Oswald", sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            font-size: clamp(1rem, 2.4vw, 1.32rem);
+        }
+
+        /* Persona */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 18px;
+            align-items: start;
+        }
+        .clean-list { margin: 0; padding-left: 1.15rem; color: var(--muted); }
+        .clean-list li { margin-bottom: 10px; }
+        .clean-list strong { color: #fff; }
+
+        /* Life cards */
+        .life-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 16px;
+        }
+        .life-card h3 {
+            margin: 0 0 8px;
+            font-family: "Oswald", sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 1.08rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .life-card h3::before {
+            content: "";
+            width: 9px;
+            height: 22px;
+            border-radius: 3px;
+            background: linear-gradient(180deg, var(--pink-soft), var(--purple));
+            flex: 0 0 auto;
+        }
+        .life-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+        /* Trivia */
+        .trivia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 14px;
+        }
+        .trivia-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 16px 18px;
+            border-radius: 15px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .trivia-item:hover { border-color: rgba(168, 85, 247, 0.5); transform: translateY(-2px); }
+        .trivia-item .star { color: var(--gold); font-size: 1.05rem; line-height: 1.5; }
+        .trivia-item p { margin: 0; font-size: 0.94rem; color: var(--text); }
+
+        /* Footer */
+        .site-footer {
+            margin-top: 64px;
+            padding: 34px 0 54px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.86rem;
+        }
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .site-footer p { margin: 0 0 6px; }
+        .to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .to-top:hover { border-color: var(--pink); transform: translateY(-2px); }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 920px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-media { order: -1; width: min(300px, 68vw); }
+            .about-grid, .two-col { grid-template-columns: 1fr; }
+            .quote-card { position: static; }
+            .float-badge {
+                position: static;
+                max-width: none;
+                margin: 14px auto 0;
+            }
+        }
+        @media (max-width: 560px) {
+            .nav-inner { align-items: flex-start; flex-direction: column; gap: 8px; }
+            .nav-links { width: 100%; }
+            .cta-row .btn { flex: 1 1 auto; justify-content: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
 </head>
 
-<body>
-    <img src="images/Alexa1.jpeg">
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="nav" aria-label="Primary">
+        <div class="wrap nav-inner">
+            <a class="brand" href="#top">Alexa<span>·</span>Bliss</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#career">Career</a></li>
+                <li><a href="#titles">Titles</a></li>
+                <li><a href="#persona">Persona</a></li>
+                <li><a href="#life">Life</a></li>
+                <li><a href="#facts">Facts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="wrap hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow">WWE Superstar · SmackDown · Signed 2013</span>
+                <h1>Alexa <span class="text-grad">Bliss</span></h1>
+                <p class="realname">Alexis Cabrera (née Kaufman) · born August 9, 1991</p>
+                <p class="tagline">
+                    “The Goddess of WWE” — from a glitter-covered NXT newcomer to the dark,
+                    unpredictable master of <strong>Alexa’s Playground</strong>, and one of the most
+                    decorated women in WWE history.
+                </p>
+                <div class="chips">
+                    <span class="chip">📏 <strong>5 ft 1 in</strong> (155 cm)</span>
+                    <span class="chip">📍 <strong>Columbus, Ohio</strong></span>
+                    <span class="chip">✨ Finisher: <strong>Twisted Bliss</strong></span>
+                    <span class="chip">🏆 <strong>6×</strong> Tag Champion</span>
+                </div>
+                <div class="cta-row">
+                    <a class="btn btn-primary" href="#career">Explore her career →</a>
+                    <a class="btn btn-ghost" href="#titles">Championships</a>
+                </div>
+            </div>
+
+            <div class="hero-media">
+                <div class="hero-glow" aria-hidden="true"></div>
+                <figure style="margin:0;">
+                    <div class="poster-frame">
+                        <img src="images/Alexa1.jpeg"
+                             alt="Alexa Bliss in a dark, pink-lit WWE poster holding her doll Lilly, with the words 'The Evil Is Mine' and 'Alexa Bliss'."
+                             width="300" height="300" fetchpriority="high">
+                    </div>
+                    <figcaption class="poster-caption">“The Evil Is Mine” — Alexa Bliss with Lilly</figcaption>
+                </figure>
+                <div class="float-badge">
+                    <span class="pulse" aria-hidden="true"></span>
+                    <div>
+                        <strong>Current WWE Women’s Tag Team Champion</strong>
+                        <span>Record-tying 6th reign · with Tatum Paxley (2026)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- QUICK FACTS -->
+        <section class="section" id="at-a-glance" aria-labelledby="glance-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">At a glance</span>
+                    <h2 id="glance-title">Quick Facts</h2>
+                </div>
+                <dl class="facts-grid">
+                    <div class="fact"><dt>Ring name</dt><dd>Alexa Bliss</dd></div>
+                    <div class="fact"><dt>Birth name</dt><dd>Alexis Kaufman (now Cabrera)</dd></div>
+                    <div class="fact"><dt>Born</dt><dd>August 9, 1991 · Columbus, Ohio</dd></div>
+                    <div class="fact"><dt>Billed from</dt><dd>Columbus, Ohio, U.S.</dd></div>
+                    <div class="fact"><dt>Billed height</dt><dd>5 ft 1 in (155 cm)</dd></div>
+                    <div class="fact"><dt>WWE signing</dt><dd>May 2013 (NXT)</dd></div>
+                    <div class="fact"><dt>Main-roster debut</dt><dd>2016 · SmackDown</dd></div>
+                    <div class="fact"><dt>Brand</dt><dd>SmackDown</dd></div>
+                    <div class="fact"><dt>Finishers</dt><dd>Twisted Bliss · Twisted DDT · Sister Abigail</dd></div>
+                    <div class="fact"><dt>Nicknames</dt><dd>The Goddess of WWE · Little Miss Bliss</dd></div>
+                    <div class="fact"><dt>Spouse</dt><dd>Ryan Cabrera (married April 9, 2022)</dd></div>
+                    <div class="fact"><dt>Children</dt><dd>One daughter (born November 27, 2023)</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about" aria-labelledby="about-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">Biography</span>
+                    <h2 id="about-title">Who Is Alexa Bliss?</h2>
+                </div>
+                <div class="about-grid">
+                    <div class="prose card">
+                        <p>
+                            <strong>Alexis Cabrera</strong> — known to the world as <strong>Alexa Bliss</strong> —
+                            was born on August 9, 1991, in <strong>Columbus, Ohio</strong>, to teenage parents who
+                            were still in high school when she arrived. Sport was part of her life from the age of
+                            five: she competed in track and field, softball and gymnastics, became a cheerleader at
+                            Hilliard Davidson High School, and continued cheering at the University of Akron while
+                            studying medical dietetics. She also took part in competitive fitness events, including
+                            the Arnold Classic.
+                        </p>
+                        <p>
+                            At just 15, Bliss faced a life-threatening eating disorder. She has spoken openly about
+                            how fitness training, her family’s support and rebuilding her confidence helped her
+                            recover — an experience that later turned into advocacy for body positivity and mental
+                            health.
+                        </p>
+                        <p>
+                            With no prior wrestling training, Kaufman signed with <strong>WWE in May 2013</strong>
+                            and reported to its developmental brand, <strong>NXT</strong>. After an early “glitter
+                            fairy” gimmick, she found her edge as a calculating, bullying villain managing the team
+                            of Blake and Murphy. Drafted to the main roster’s SmackDown brand in 2016, she won the
+                            SmackDown Women’s Championship within months and quickly made history as the
+                            <strong>first woman to hold both the SmackDown and Raw Women’s Championships</strong>.
+                        </p>
+                        <p>
+                            Along the way she became one of WWE’s most recognizable performers — hosting
+                            <em>A Moment of Bliss</em>, headlining the dark “Alexa’s Playground” storyline with
+                            “The Fiend” Bray Wyatt and the doll Lilly, and turning cosplay-inspired ring gear into
+                            her signature. After a roughly two-year break for motherhood and health, she made a
+                            surprise return at the <strong>2025 Royal Rumble</strong> and climbed back to the top of
+                            the tag division, winning a record-tying <strong>sixth WWE Women’s Tag Team
+                            Championship</strong> in 2026.
+                        </p>
+                    </div>
+
+                    <aside class="quote-card card">
+                        <blockquote>
+                            “I’m five feet of fury.”
+                            <cite>— Alexa Bliss</cite>
+                        </blockquote>
+                        <p class="mini">
+                            Despite being one of the smallest performers on the roster, Bliss built her career on
+                            speed, timing, psychology and an outsized personality — proving that size has little to
+                            do with championship gold.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAREER TIMELINE -->
+        <section class="section" id="career" aria-labelledby="career-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">The journey</span>
+                    <h2 id="career-title">Career Timeline</h2>
+                    <p class="section-sub">
+                        From gymnastics mats in Ohio to main-event WrestleMania storylines and a record-tying
+                        tag-team legacy.
+                    </p>
+                </div>
+
+                <div class="timeline">
+                    <div class="tl-item">
+                        <div class="tl-year">1991 – 2012 · Early life</div>
+                        <h3 class="tl-title">Gymnastics, cheerleading and resilience</h3>
+                        <p class="tl-text">
+                            Born in Columbus, Ohio, Bliss grew up competing in gymnastics, track, softball and
+                            cheer. She cheered at the University of Akron, studied medical dietetics and competed in
+                            fitness contests while overcoming a teenage eating disorder.
+                        </p>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-year">2013 – 2016 · NXT</div>
+                        <h3 class="tl-title">From glitter fairy to “Little Miss Bliss”</h3>
+                        <p class="tl-text">
+                            Signed by WWE in May 2013, she debuted in NXT with a glitter-covered fairy entrance.
+                            A 2015 heel turn aligning her with Blake and Murphy revealed her ruthless side and
+                            launched the Alexa Bliss persona fans know today.
+                        </p>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-year">2016 · SmackDown</div>
+                        <h3 class="tl-title">First championship and history</h3>
+                        <p class="tl-text">
+                            Drafted to SmackDown, she defeated Becky Lynch in a tables match at TLC on December 4 to
+                            win her first SmackDown Women’s Championship. In February 2017 she became the first
+                            woman to hold that title twice.
+                        </p>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-year">2017 · Raw</div>
+                        <h3 class="tl-title">The first woman to win both brands</h3>
+                        <p class="tl-text">
+                            Moved to Raw in the Superstar Shake-up, she beat Bayley at Payback to capture the Raw
+                            Women’s Championship — making her the first woman to hold both the Raw and SmackDown
+                            women’s titles. She later regained the Raw title from Sasha Banks.
+                        </p>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-year">2018 · Peak singles run</div>
+                        <h3 class="tl-title">First Women’s Chamber &amp; Money in the Bank</h3>
+                        <p class="tl-text">
+                            In February she won the inaugural women’s Elimination Chamber match. On June 17 she won
+                            the women’s Money in the Bank ladder match and cashed in the same night on Nia Jax to
+                            become a three-time Raw Women’s Champion. She lost the title to Ronda Rousey at
+                            SummerSlam.
+                        </p>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-year">2019 · Host &amp; tag gold</div>
+                        <h3 class="tl-title">“A Moment of Bliss” and WrestleMania 35</h3>
+                        <p class="tl-text">
+                            She launched the interview segment <em>A Moment of Bliss</em>, hosted WrestleMania 35,
+                            and on August 5 won her first WWE Women’s Tag Team Championship alongside Nikki Cross.
+                        </p>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-year">2020 · Tag champions &amp; transformation</div>
+                        <h3 class="tl-title">First multi-time women’s tag champions</h3>
+                        <p class="tl-text">
+                            Bliss and Cross defeated The Kabuki Warriors at WrestleMania 36 to become the first
+                            two-time Women’s Tag Team Champions. She also launched her podcast
+                            <em>Uncool with Alexa Bliss</em>, and her storyline with “The Fiend” Bray Wyatt took a
+                            dark turn.
+                        </p>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-year">2021 · Alexa’s Playground</div>
+                        <h3 class="tl-title">The Fiend, Lilly and the supernatural era</h3>
+                        <p class="tl-text">
+                            Her character grew darker as she used supernatural mind games against Randy Orton,
+                            defeating him in an intergender match at Fastlane. After WrestleMania 37 she introduced
+                            her eerie doll <strong>Lilly</strong>, defining the “Alexa’s Playground” era. She also
+                            guest-starred on the <em>Punky Brewster</em> revival.
+                        </p>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-year">2022 · More gold</div>
+                        <h3 class="tl-title">24/7 Champion and third tag reign</h3>
+                        <p class="tl-text">
+                            She briefly won the WWE 24/7 Championship in July, then teamed with Asuka to defeat
+                            Damage CTRL on the October 31 Raw and capture the Women’s Tag Team Championship. Her
+                            team also won the Women’s WarGames match that year.
+                        </p>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-year">2023 · Hiatus</div>
+                        <h3 class="tl-title">Motherhood and health</h3>
+                        <p class="tl-text">
+                            After challenging Bianca Belair for the Raw title at the Royal Rumble, Bliss stepped away
+                            from the ring. She revealed a past skin-cancer diagnosis caused by tanning equipment,
+                            and she and husband Ryan Cabrera welcomed their daughter on November 27, 2023.
+                        </p>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-year">2025 · Comeback</div>
+                        <h3 class="tl-title">Royal Rumble return and “Allies of Convenience”</h3>
+                        <p class="tl-text">
+                            On February 1, Bliss returned at the Royal Rumble as entrant #21, where she was
+                            eliminated by Liv Morgan. She went on to the Elimination Chamber, Money in the Bank and
+                            Queen of the Ring, then formed an alliance with Charlotte Flair. The pair won the Women’s
+                            Tag Team Championship at SummerSlam on August 2 — Bliss’s fourth tag reign — holding it
+                            for 100 days.
+                        </p>
+                    </div>
+
+                    <div class="tl-item current">
+                        <div class="tl-year">2026 · Present</div>
+                        <h3 class="tl-title">Record-tying sixth tag championship</h3>
+                        <p class="tl-text">
+                            After teaming with Flair through WrestleMania 42 and recovering from an arm injury,
+                            Bliss returned alongside Tatum Paxley. The duo won the tag titles on October 9 (Bliss’s
+                            fifth reign), lost them two weeks later, then regained them on the November 27 SmackDown
+                            taping — marking their second reign as a team and the record-tying sixth for Bliss. She
+                            also competed in the Women’s WarGames match on November 28.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TITLES -->
+        <section class="section" id="titles" aria-labelledby="titles-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">The trophy case</span>
+                    <h2 id="titles-title">Championships &amp; Highlights</h2>
+                    <p class="section-sub">
+                        A decorated singles and tag-team résumé that places her among the most accomplished women
+                        in WWE.
+                    </p>
+                </div>
+
+                <div class="titles-grid">
+                    <article class="title-card">
+                        <div class="t-num">3×</div>
+                        <h3 class="t-name">Raw Women’s Champion</h3>
+                        <p class="t-desc">Two reigns in 2017 and a third after her same-night Money in the Bank cash-in in 2018.</p>
+                    </article>
+
+                    <article class="title-card">
+                        <div class="t-num">2×</div>
+                        <h3 class="t-name">SmackDown Women’s Champion</h3>
+                        <p class="t-desc">The first woman ever to hold the SmackDown Women’s Championship twice.</p>
+                    </article>
+
+                    <article class="title-card featured">
+                        <div class="t-num">6×</div>
+                        <h3 class="t-name">Women’s Tag Team Champion</h3>
+                        <p class="t-desc">
+                            Record-tying six reigns with Nikki Cross (2), Asuka (1), Charlotte Flair (1) and
+                            Tatum Paxley (2). <strong>Current champion.</strong>
+                        </p>
+                    </article>
+
+                    <article class="title-card">
+                        <div class="t-num">1×</div>
+                        <h3 class="t-name">WWE 24/7 Champion</h3>
+                        <p class="t-desc">Won the title on the July 18, 2022 episode of Raw by pinning Nikki A.S.H.</p>
+                    </article>
+
+                    <article class="title-card">
+                        <div class="t-num">2018</div>
+                        <h3 class="t-name">Money in the Bank Winner</h3>
+                        <p class="t-desc">Won the women’s ladder match and cashed in the very same night on Nia Jax.</p>
+                    </article>
+
+                    <article class="title-card">
+                        <div class="t-num">2018</div>
+                        <h3 class="t-name">First Women’s Elimination Chamber</h3>
+                        <p class="t-desc">Won the inaugural women’s Elimination Chamber match while Raw Women’s Champion.</p>
+                    </article>
+
+                    <article class="title-card">
+                        <div class="t-num">No. 2</div>
+                        <h3 class="t-name">Women’s Triple Crown Champion</h3>
+                        <p class="t-desc">Only the second woman to complete WWE’s Women’s Triple Crown (Raw, SmackDown and tag gold).</p>
+                    </article>
+
+                    <article class="title-card">
+                        <div class="t-num">2019</div>
+                        <h3 class="t-name">Host of WrestleMania 35</h3>
+                        <p class="t-desc">Hosted WWE’s biggest annual event, and later headlined her own talk segment, A Moment of Bliss.</p>
+                    </article>
+                </div>
+
+                <div class="banner">
+                    🏆 First woman to hold both the Raw &amp; SmackDown Women’s Championships
+                </div>
+            </div>
+        </section>
+
+        <!-- PERSONA -->
+        <section class="section" id="persona" aria-labelledby="persona-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">Character &amp; style</span>
+                    <h2 id="persona-title">The Goddess of WWE</h2>
+                </div>
+                <div class="two-col">
+                    <div class="card">
+                        <p>
+                            Bliss first found her main-event voice as a cruel, calculating “mean girl” villain,
+                            drawing inspiration from <strong>Harley Quinn</strong> in both personality and look.
+                            Over the years she reinvented herself completely — from glamorous champion to the
+                            eerie, supernatural figure at the center of <strong>Alexa’s Playground</strong>.
+                        </p>
+                        <p>
+                            A lifelong cosplay and Disney fan, she turns her ring gear into pop-culture tributes:
+                            Harley Quinn, Iron Man, The Riddler, Freddy Krueger, Chucky and Supergirl have all
+                            inspired her outfits. In the ring, her gymnastics background powers her signature
+                            top-rope somersault attack, <strong>Twisted Bliss</strong> (originally called the
+                            Sparkle Splash), while her snap <strong>Twisted DDT</strong> and the
+                            <strong>Sister Abigail</strong> — adopted as a tribute to Bray Wyatt — round out her
+                            arsenal. She has named <strong>Trish Stratus</strong> and <strong>Rey Mysterio</strong>
+                            as her wrestling influences.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3 class="t-name" style="margin-top:0;">Signature elements</h3>
+                        <ul class="clean-list">
+                            <li><strong>Nicknames:</strong> “The Goddess of WWE” and “Little Miss Bliss.”</li>
+                            <li><strong>Alexa’s Playground:</strong> Her darker, mind-game-driven alter ego.</li>
+                            <li><strong>Lilly:</strong> The haunted doll that became the symbol of the Fiend era.</li>
+                            <li><strong>Twisted Bliss:</strong> A diving barani flip from the top rope.</li>
+                            <li><strong>Cosplay gear:</strong> Ever-changing looks inspired by film, comics and horror.</li>
+                            <li><strong>Mic skills:</strong> Host of the interview show A Moment of Bliss.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIFE OUTSIDE THE RING -->
+        <section class="section" id="life" aria-labelledby="life-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">Behind the character</span>
+                    <h2 id="life-title">Life Outside the Ring</h2>
+                </div>
+                <div class="life-grid">
+                    <article class="life-card card">
+                        <h3>Family</h3>
+                        <p>
+                            She began dating musician <strong>Ryan Cabrera</strong> in 2020 and the pair married on
+                            <strong>April 9, 2022</strong>, in Palm Desert, California. Their daughter was born on
+                            <strong>November 27, 2023</strong>. She was previously engaged to wrestler Buddy Matthews
+                            (Buddy Murphy); the two ended their engagement in 2018 and remain friends.
+                        </p>
+                    </article>
+
+                    <article class="life-card card">
+                        <h3>Health Advocacy</h3>
+                        <p>
+                            Open about her near-fatal eating disorder at age 15, Bliss encourages fans to seek help
+                            and practice self-acceptance. In March 2023 she revealed she had previously had
+                            <strong>skin cancer</strong> caused by tanning equipment and underwent procedures to
+                            remove it, using her platform to promote sun safety.
+                        </p>
+                    </article>
+
+                    <article class="life-card card">
+                        <h3>Disney, Cosplay &amp; Hockey</h3>
+                        <p>
+                            A self-described Disney fan since the age of three, she grew up visiting Walt Disney
+                            World with her family and later turned that love of cosplay into famous ring gear. She is
+                            also a supporter of her hometown NHL team, the <strong>Columbus Blue Jackets</strong>.
+                        </p>
+                    </article>
+
+                    <article class="life-card card">
+                        <h3>Podcast &amp; Voice Acting</h3>
+                        <p>
+                            Her podcast <strong>Uncool with Alexa Bliss</strong> debuted in 2020. In 2025, credited
+                            as <strong>Lexi Cabrera</strong>, she made her anime voice-acting debut as the assassin
+                            Obiguro in the English dub of Netflix’s <em>Sakamoto Days</em>. She also guest-starred on
+                            the <em>Punky Brewster</em> reboot in 2021.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRIVIA -->
+        <section class="section" id="facts" aria-labelledby="facts-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="kicker">Did you know?</span>
+                    <h2 id="facts-title">Fun Facts &amp; Trivia</h2>
+                </div>
+                <div class="trivia-grid">
+                    <div class="trivia-item"><span class="star">★</span><p>She was the <strong>first woman ever</strong> to hold both the Raw and SmackDown Women’s Championships.</p></div>
+                    <div class="trivia-item"><span class="star">★</span><p>She won Money in the Bank in 2018 and cashed in the contract <strong>the same night</strong> — only the third wrestler overall to do so.</p></div>
+                    <div class="trivia-item"><span class="star">★</span><p>Her finisher <strong>Twisted Bliss</strong> comes directly from her competitive gymnastics background.</p></div>
+                    <div class="trivia-item"><span class="star">★</span><p>She has loved Disney since she was three years old and often hides Disney and horror references in her gear.</p></div>
+                    <div class="trivia-item"><span class="star">★</span><p>She voiced the character <strong>Obiguro</strong> in the 2025 English dub of the Netflix anime <em>Sakamoto Days</em>.</p></div>
+                    <div class="trivia-item"><span class="star">★</span><p>Liv Morgan eliminated her from the 2025 Women’s Royal Rumble during her two-year comeback.</p></div>
+                    <div class="trivia-item"><span class="star">★</span><p>She hosted <strong>WrestleMania 35</strong> in 2019, one of WWE’s biggest-ever shows.</p></div>
+                    <div class="trivia-item"><span class="star">★</span><p>She once shared a pet pig named <strong>Larry-Steve</strong> with her former partner Buddy Matthews.</p></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <div>
+                <p><strong>Alexa Bliss Fan Page</strong> · an unofficial, non-commercial tribute.</p>
+                <p>Alexa Bliss, WWE names, imagery and trademarks belong to their respective owners. Facts last updated December 2026.</p>
+            </div>
+            <a class="to-top" href="#top">↑ Back to top</a>
+        </div>
+    </footer>
+
 </body>
 
 </html>
